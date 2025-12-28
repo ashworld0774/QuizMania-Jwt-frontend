@@ -1,5 +1,5 @@
 // ===== CONFIG & GLOBAL STATE =====
-const API_BASE = 'http://localhost:4000';
+const API_BASE = 'https://quizmania-jwt-b.onrender.com';
 
 let quizzes = [];
 let currentUser = null;
