@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizMania</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-gradient">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+  QuizMania
+  <span id="navUserGreeting" class="badge bg-light text-primary d-none"></span>
+</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showScreen('home', this)">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showScreen('quizList', this)">Quizzes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showScreen('createQuiz', this)">Create Quiz</a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="navLogin" class="nav-link" href="#" onclick="showScreen('auth', this)">Login</a>
+                    </li>
+                    <li class="nav-item d-none" id="navLogoutItem">
+                        <a class="nav-link" href="#" onclick="logout()">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <!-- Home Screen -->
+          <div id="home" class="screen row justify-content-center text-center">
+            <div class="col-md-8 col-lg-6">
+<div class="card shadow">
+  <div class="card-body p-5">
+    <div class="row align-items-center">
+      <!-- Left: text + buttons -->
+      <div class="col-md-7 text-md-start text-center mb-4 mb-md-0">
+        <h1 class="fw-bold text-primary mb-3" style="font-size: 2.5rem;">
+          Welcome to <span style="white-space: nowrap;">QuizMania</span>
+        </h1>
+        <p class="lead mb-4">
+          Create quizzes, challenge friends, and track your progress!
+        </p>
+        <div class="d-grid gap-3 d-md-flex">
+          <button class="btn btn-primary btn-lg me-md-2 mb-2 mb-md-0"
+                  onclick="showScreen('createQuiz', this)">
+            Create Quiz
+          </button>
+          <button class="btn btn-outline-primary btn-lg"
+                  onclick="showScreen('quizList', this)">
+            Take Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Lottie animation -->
+      <div class="col-md-5 text-center">
+        <lottie-player
+          src="https://assets9.lottiefiles.com/packages/lf20_rycdh53q.json"
+          background="transparent"
+          speed="1"
+          style="width: 260px; height: 260px; margin: 0 auto;"
+          loop
+          autoplay>
+        </lottie-player>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+        </div>
+        </div>
+
+ <!-- Decorative Lottie Section (only for home) -->
+<section id="heroLottie" class="screen py-5 text-center d-none">
+  <dotlottie-wc
+    src="https://lottie.host/517c96b1-94db-4c59-9a56-28d93f4c9b27/NAHQrAwAPV.lottie"
+    style="width: 300px; height: 300px; margin: 0 auto;"
+    autoplay
+    loop>
+  </dotlottie-wc>
+</section>
+
+        <!-- Quiz Player Screen -->
+        <div id="quizPlay" class="screen d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <button class="btn btn-outline-secondary" onclick="showScreen('quizList')">
+                            ← Back
+                        </button>
+                        <div class="text-center">
+                            <div class="progress mb-2" style="height: 8px">
+                                <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+                            </div>
+                            <small id="progressText" class="text-muted">Question 1 of 5</small>
+                        </div>
+                    </div>
+
+                    <div class="card shadow">
+                        <div class="card-body p-5">
+                            <h3 id="questionText" class="mb-4 fw-bold"></h3>
+                            <div id="optionsContainer" class="mb-4"></div>
+                            <div class="d-flex gap-3 justify-content-between">
+                                <button id="prevBtn" class="btn btn-outline-secondary d-none"
+                                    onclick="previousQuestion()">
+                                    Previous
+                                </button>
+                                <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">
+                                    Next
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="quizList" class="screen d-none">
+            <h2>Available Quizzes</h2>
+            <div id="quizListContainer" class="row mt-4"></div>
+        </div>
+
+        <div id="createQuiz" class="screen d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="mb-4">Create New Quiz</h2>
+                    <form id="quizForm">
+                        <div class="card shadow">
+                            <div class="card-body">
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Quiz Title *</label>
+                                    <input type="text" class="form-control form-control-lg" id="quizTitle" required />
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Description</label>
+                                    <textarea class="form-control" id="quizDesc" rows="3"
+                                        placeholder="Brief description of your quiz..."></textarea>
+                                </div>
+
+                                <div id="questionsContainer">
+                                    <!-- Questions will be added here dynamically -->
+                                </div>
+
+                                <div class="mt-4">
+                                    <button type="button" class="btn btn-outline-primary me-2" onclick="addQuestion()">
+                                        + Add Question
+                                    </button>
+                                    <button type="submit" class="btn btn-success">
+                                        Create Quiz
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="quizResults" class="screen d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-5">
+                        <div class="display-3 fw-bold text-primary mb-3" id="finalScore">
+                            0
+                        </div>
+                        <h3 id="scoreText" class="text-muted mb-4"></h3>
+                        <button class="btn btn-outline-primary btn-lg me-3" onclick="showScreen('quizList')">
+                            Take Another Quiz
+                        </button>
+                        <button class="btn btn-primary btn-lg" onclick="showScreen('home')">
+                            Home
+                        </button>
+                    </div>
+
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Question Review</h5>
+                        </div>
+                        <div class="card-body" id="resultsDetails"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auth Screen -->
+        <div id="auth" class="screen d-none">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow">
+                        <div class="card-header">
+                            <ul class="nav nav-tabs card-header-tabs" id="authTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="login-tab" data-bs-toggle="tab"
+                                        data-bs-target="#login" type="button" role="tab">
+                                        Login
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="register-tab" data-bs-toggle="tab"
+                                        data-bs-target="#register" type="button" role="tab">
+                                        Register
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="tab-content" id="authTabsContent">
+                                <!-- Login Tab -->
+                                <div class="tab-pane fade show active" id="login" role="tabpanel">
+                                    <form id="loginForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="loginEmail" required />
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="loginPassword" required />
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            Login
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- Register Tab -->
+                                <div class="tab-pane fade" id="register" role="tabpanel">
+                                    <form id="registerForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">Name</label>
+                                            <input type="text" class="form-control" id="regName" required />
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="regEmail" required />
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="regPassword" required />
+                                        </div>
+                                        <button type="submit" class="btn btn-success w-100">
+                                            Register
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Lottie JS -->
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+<!-- DotLottie player -->
+<script
+  src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js"
+  type="module">
+</script>
+
+<!-- App JS -->
+<script src="script.js"></script>
+</body>
+</html>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+body {
+  background: radial-gradient(circle at top, #eef2ff 0, #f8fafc 40%, #ffffff 100%);
+}
+  .navbar-gradient {
+    background: linear-gradient(90deg, #4e54c8, #8f94fb);
+  }
+.card.shadow {
+  border: none;
+  border-radius: 16px;
+}
+
+.card.shadow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.2);
+  transition: all 0.2s ease;
+}
